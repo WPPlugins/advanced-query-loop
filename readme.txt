@@ -1,0 +1,37 @@
+=== Advanced Query Loop ===
+Contributors: welcher
+Tags: Query Loop, Custom Queries
+Requires at least: 6.1
+Tested up to: 6.1
+Stable tag: 1.0.0
+Requires PHP: 7.2
+License: GPL v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A Query Loop block variation that provides controls to build more complicated queries.
+
+== Description ==
+This plugin introduces a Query Loop block variation that will empower users to be able to do much more complicated queries with the Query Loop block, such number of posts to display and post meta
+
+=== Available Controls ===
+
+==== Post Count and Offset ====
+Set the number of items you want to display ( up to 10 ) and choose whether you want to start at the first or 100th!
+
+==== Post Meta Query ====
+Generate complicated post meta queries using an interface that allows you to create a query based on `meta_key`, `meta_value` and the `compare` options. Combine multiple queries and determine if they combine results (OR) or narrow them down (AND).
+
+==== Date Query ====
+Query items before a date, after a date or between two dates!
+
+== Screenshots ==
+
+1. Select how many posts you want to display and the number to start at.
+2. Create complicated queries for post types with registered post meta.x
+3. Query posts before a date, after a date or between two dates.
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial release with support for post count, offset, post meta, and date queries.
+
