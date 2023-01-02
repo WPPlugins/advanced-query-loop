@@ -3,7 +3,7 @@
  * Plugin Name:       Advanced Query Loop
  * Description:       Query loop block variations to create custom queries.
  * Plugin URI:        https://github.com/ryanwelcher/advanced-query-loop/
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.1
  * Requires PHP:      7.2
  * Author:            Ryan Welcher
@@ -78,7 +78,7 @@ namespace AdvancedQueryLoop;
 					}
 
 					// Date queries.
-					if ( isset( $custom_query['date_query'] ) ) {
+					if ( ! empty( $custom_query['date_query'] ) ) {
 						$date_query        = $custom_query['date_query'];
 						$date_relationship = $date_query['relation'];
 						$date_is_inclusive = $date_query['inclusive'];
