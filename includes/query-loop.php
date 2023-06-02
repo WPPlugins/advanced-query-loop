@@ -66,6 +66,12 @@ function parse_meta_query( $meta_query_data ) {
 						// Generate a new custom query will all potential query vars.
 						$custom_args = array();
 
+						// Post Related.
+						$multiple_post_types = $custom_query['multiple_posts'];
+						if ( ! empty( $multiple_post_types ) ) {
+							$custom_args['post_type'] = array_merge( array( $default_query['post_type'] ), $multiple_post_types );
+						}
+
 						// Check for meta queries.
 						$custom_args['meta_query'] = parse_meta_query( $custom_query['meta_query'] ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 
@@ -92,37 +98,37 @@ function parse_meta_query( $meta_query_data ) {
 										'month' => $primary_month,
 										'day'   => $primary_day,
 									),
-										'before' => array(
-											'year'  => $secondary_year,
-											'month' => $secondary_month,
-											'day'   => $secondary_day,
-										),
-									);
-								} else {
-									$date_queries = array(
-										$date_relationship => array(
-											'year'  => $primary_year,
-											'month' => $primary_month,
-											'day'   => $primary_day,
-										),
-									);
-								}
+									'before' => array(
+										'year'  => $secondary_year,
+										'month' => $secondary_month,
+										'day'   => $secondary_day,
+									),
+								);
+							} else {
+								$date_queries = array(
+									$date_relationship => array(
+										'year'  => $primary_year,
+										'month' => $primary_month,
+										'day'   => $primary_day,
+									),
+								);
+							}
 
 								$date_queries['inclusive'] = $date_is_inclusive;
 
 								// Add the date queries to the custom query.
 								$custom_args['date_query'] = array_filter( $date_queries );
 
-							}
+						}
 
 							// Return the merged query.
 							return array_merge(
 								$default_query,
 								$custom_args
 							);
-						},
-						10,
-						2
+					},
+					10,
+					2
 				);
 			}
 		}
@@ -145,11 +151,32 @@ function parse_meta_query( $meta_query_data ) {
 		$registered_post_types = \get_post_types( array( 'public' => true ) );
 		foreach ( $registered_post_types as $registered_post_type ) {
 			\add_filter( 'rest_' . $registered_post_type . '_query', __NAMESPACE__ . '\add_custom_query_params', 10, 2 );
+
+			// We need more sortBy options.
+			\add_filter( 'rest_' . $registered_post_type . '_collection_params', __NAMESPACE__ . '\add_more_sort_by', 10, 2 );
 		}
 
 	},
 	PHP_INT_MAX
 );
+
+
+/**
+ * Override the allowed items
+ *
+ * @see https://developer.wordpress.org/reference/classes/wp_rest_posts_controller/get_collection_params/
+ *
+ * @param array $query_params The query params.
+ * @param array $post_type    The post type.
+ *
+ * @return array
+ */
+function add_more_sort_by( $query_params, $post_type ) {
+	$query_params['orderby']['enum'][] = 'meta_value';
+	$query_params['orderby']['enum'][] = 'meta_value_num';
+	$query_params['orderby']['enum'][] = 'rand';
+	return $query_params;
+}
 
 /**
  * Callback to handle the custom query params. Updates the block editor.
@@ -160,6 +187,13 @@ function parse_meta_query( $meta_query_data ) {
 function add_custom_query_params( $args, $request ) {
 	// Generate a new custom query will all potential query vars.
 	$custom_args = array();
+
+	// Post Related.
+	$multiple_post_types = $request->get_param( 'multiple_posts' );
+	if ( $multiple_post_types ) {
+		$custom_args['post_type'] = array_merge( array( $args['post_type'] ), $multiple_post_types );
+	}
+
 	// Meta related.
 	$meta_query                = $request->get_param( 'meta_query' );
 	$custom_args['meta_query'] = parse_meta_query( $meta_query ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
