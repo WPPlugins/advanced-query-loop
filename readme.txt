@@ -3,7 +3,7 @@ Contributors: welcher
 Tags: Query Loop, Custom Queries
 Requires at least: 6.2
 Tested up to: 6.3
-Stable tag: 1.4.3
+Stable tag: 1.5
 Requires PHP: 7.2
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -54,6 +54,11 @@ Sort in ascending or descending order by:
 3. Query posts before a date, after a date or between two dates.
 
 == Changelog ==
+
+= 1.5 =
+* Moves all controls into a single panel titled "Advanced Query Settings".
+* Exposes SlotFills and filters to allow extension of plugin to add any featured you want.
+* Minor PHP warning fixes.
 
 = 1.4.3 =
 * Addresses translations from https://translate.wordpress.org/ not loading. HUGE thank you to @himaartwp for opening the issue and to everyone that helped with the Japanese translation!
